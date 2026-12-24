@@ -32,7 +32,9 @@
 
     const getBalance = async () => {
         try {
-            const response = await fetch(PUBLIC_BALANCE_URL)
+            const response = await fetch(PUBLIC_BALANCE_URL, {
+                headers: { "x-pin": "777" }
+            })
             data = await response.json()
             console.log(data)
         } catch (error) {
